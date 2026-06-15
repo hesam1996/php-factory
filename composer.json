@@ -1,0 +1,30 @@
+{
+    "name": "hesam1996/php-factory",
+    "description": "Factory Method Pattern Simulation in Pure PHP",
+    "authors": [
+        {
+            "name": "Hesam",
+            "email": "hesam.kazembeygi@gmail.com"
+        }
+    ],
+    "require": {
+        "php": "^8.1",
+        "ext-pdo": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "Events\\": "Events/",
+            "Config\\": "Config/",
+            "Exporters\\": "Exporters/",
+            "Contracts\\": "Contracts/",
+            "Classes\\": "Classes/",
+            "UseCases\\": "UseCases/",
+            "Enums\\": "Enums/",
+            "Factories\\": "Factories/",
+            "Services\\": "Services/"
+        },
+        "files": [
+            "Helper/GeneralHelperFunction.php"
+        ]
+    }
+}

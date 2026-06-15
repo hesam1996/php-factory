@@ -1,0 +1,37 @@
+<?php
+
+namespace Classes;
+
+use Config\DBConnection;
+use Enums\ExportType;
+use PDO;
+
+class LogController
+{
+    function getAll(): array|null
+    {
+        $connection = DBConnection::$connection;
+
+        $sql = "SELECT * FROM logs ORDER BY id DESC";
+        $stmt = $connection->prepare($sql);
+        $stmt->execute();
+        $logs = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        return $logs;
+    }
+
+    public function store(ExportType $creator, string $message, string $ip): void
+    {
+        $connection = DBConnection::$connection;
+
+        $sql = "INSERT INTO logs (creator,msg, ip) VALUES (:creator, :msg, :ip)";
+
+        $stmt = $connection->prepare($sql);
+
+        $stmt->execute([
+            'creator' => $creator->value,
+            'msg' => $message,
+            'ip' => $ip,
+        ]);
+    }
+}
